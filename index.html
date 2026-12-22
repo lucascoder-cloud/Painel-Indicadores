@@ -500,7 +500,11 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const now=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 const logLocal=(login,ev)=>{const l=LS.get("painel_log",[]);l.unshift({quando:now(),login,evento:ev});LS.set("painel_log",l.slice(0,1000))};
-const PRESKEY="painel_presenca_v1",SBKEY="painel_sb_v1",PRES_TTL=45e3,PRES_BEAT=15e3;
+const PRESKEY="painel_presenca_v1",SBKEY="painel_sb_v1",SESSKEY="painel_sess_v1",PRES_TTL=45e3,PRES_BEAT=15e3;
+const ssSave=(h,g)=>{try{sessionStorage.setItem(SESSKEY,JSON.stringify({h,g,ts:Date.now()}))}catch(e){}};
+const ssLoad=()=>{try{const s=JSON.parse(sessionStorage.getItem(SESSKEY)||"null");if(!s||!s.h||!s.g||!s.ts)return null;if(Date.now()-s.ts>IDLE){sessionStorage.removeItem(SESSKEY);return null}return s}catch(e){return null}};
+const ssClear=()=>{try{sessionStorage.removeItem(SESSKEY)}catch(e){}};
+const ssTouch=last=>{try{const s=ssLoad();if(s){s.ts=last||Date.now();sessionStorage.setItem(SESSKEY,JSON.stringify(s))}}catch(e){}};
 const TABID=(typeof crypto!=="undefined"&&crypto.randomUUID)?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36);
 let presTimer=null,presChan=null,PRES_FILT="all",SB={url:"",key:"",stamp:0},SB_STATE="local",SB_ERR="",SB_CACHE=new Map(),SB_BUSY=false;
 const sbNormUrl=u=>String(u||"").trim().replace(/\/rest\/v1\/?$/i,"").replace(/\/+$/,"");
@@ -541,9 +545,10 @@ function presMigrate(oldH,newH,login){if(!oldH||!newH||oldH===newH)return;const 
  p.byHash[newH]=Object.assign({},p.byHash[oldH],{login:login||p.byHash[oldH].login});delete p.byHash[oldH];presWrite(p)}
 function presDrop(h){if(!h)return;const p=presRead();if(!p.byHash[h])return;delete p.byHash[h];presWrite(p)}
 function presNotify(){try{if(typeof window.__presDraw==="function")window.__presDraw()}catch(e){}}
-function presStart(h,login){
+function presStart(h,login,isLogin){
  try{if(typeof BroadcastChannel!=="undefined"&&!presChan){presChan=new BroadcastChannel("painel_presenca_ch");presChan.onmessage=presNotify}}catch(e){}
- presTouch(h,login,true);sbPing(h,true).then(()=>{if(sbCfg())sbFetch().then(presNotify)});
+ const first=isLogin!==false;
+ presTouch(h,login,first);sbPing(h,first).then(()=>{if(sbCfg())sbFetch().then(presNotify)});
  if(presTimer)clearInterval(presTimer);
  presTimer=setInterval(()=>{if(ME){presTouch(ME,G?G.login:login,false);sbPing(ME,false)}},PRES_BEAT);
  window.addEventListener("storage",e=>{if(e.key===PRESKEY||e.key==="painel_log")presNotify()});
@@ -583,6 +588,13 @@ document.body.appendChild(lg);setTimeout(()=>document.getElementById("lgu").focu
  eb.addEventListener("click",()=>{const show=pe.type==="password";pe.type=show?"text":"password";eb.innerHTML=show?eyeOff:eyeOn;eb.setAttribute("aria-pressed",String(show));eb.setAttribute("aria-label",show?"Ocultar senha":"Mostrar senha");pe.focus()});
  const chkCaps=e=>{if(e.getModifierState)cp.classList.toggle("on",e.getModifierState("CapsLock"))};
  pe.addEventListener("keyup",chkCaps);pe.addEventListener("keydown",chkCaps);pe.addEventListener("blur",()=>cp.classList.remove("on"))}
+async function openGrant(h,g){
+ G=g;ME=h;
+ let keys;if(G.perfil==="SUPER"){MK=await aes(b2u(G.mk));A=JSON.parse(await gunz(await dec(MK,ST.adm)));keys=A.dks}else keys=G.keys||{};
+ const rows={EMPRESAS:[],LOGINS:[]};
+ for(const c in keys){const id=await sha("cod:"+c);if(!ST.data[id])continue;const d=JSON.parse(await gunz(await dec(await aes(b2u(keys[c])),ST.data[id])));rows.EMPRESAS.push(...d.EMPRESAS);rows.LOGINS.push(...d.LOGINS)}
+ const raw={};for(const t of["EMPRESAS","LOGINS"]){rows[t].sort((a,b)=>a[0]-b[0]);raw[t]={meses:(ST.meses||{})[t]||[],e:rows[t].map(x=>x[1])}}
+ return raw}
 const lge=document.getElementById("lge");
 document.getElementById("lgf").addEventListener("submit",async ev=>{ev.preventDefault();const login=document.getElementById("lgu").value.trim(),pw=document.getElementById("lgp").value,bt=document.getElementById("lgs");
  lge.textContent="";lge.className="";bt.disabled=true;bt.textContent="VALIDANDO...";
@@ -593,16 +605,20 @@ document.getElementById("lgf").addEventListener("submit",async ev=>{ev.preventDe
   if(!UK){const f=lk.f+1;LS.set("painel_lock_"+h,f>=MAXF?{f:0,t:Date.now()+LOCKMS}:{f,t:0});logLocal(login,"LOGIN FALHOU");
    lge.className="er";lge.textContent=f>=MAXF?"Usuário bloqueado por 15 minutos após 5 tentativas inválidas.":`Usuário ou senha inválidos. (${MAXF-f} tentativa(s) restante(s))`;return}
   LS.set("painel_lock_"+h,{f:0,t:0});
-  G=JSON.parse(td.decode(await dec(await aes(UK),ST.grants[h])));ME=h;
-  let keys;if(G.perfil==="SUPER"){MK=await aes(b2u(G.mk));A=JSON.parse(await gunz(await dec(MK,ST.adm)));keys=A.dks}else keys=G.keys||{};
-  const rows={EMPRESAS:[],LOGINS:[]};
-  for(const c in keys){const id=await sha("cod:"+c);if(!ST.data[id])continue;const d=JSON.parse(await gunz(await dec(await aes(b2u(keys[c])),ST.data[id])));rows.EMPRESAS.push(...d.EMPRESAS);rows.LOGINS.push(...d.LOGINS)}
-  const raw={};for(const t of["EMPRESAS","LOGINS"]){rows[t].sort((a,b)=>a[0]-b[0]);raw[t]={meses:(ST.meses||{})[t]||[],e:rows[t].map(x=>x[1])}}
-  logLocal(G.login,"LOGIN OK");start(raw)}
+  const g=JSON.parse(td.decode(await dec(await aes(UK),ST.grants[h])));
+  const raw=await openGrant(h,g);
+  ssSave(h,g);
+  logLocal(G.login,"LOGIN OK");start(raw,true)}
  catch(e){console.error(e);lge.className="er";lge.textContent="Falha ao abrir o painel: "+e.message}
  finally{bt.disabled=false;bt.textContent="ENTRAR";const p=document.getElementById("lgp");if(p)p.value=""}});
 
-function start(raw){
+(async()=>{const s=ssLoad();if(!s)return;
+ if(!ST.users.some(x=>x.h===s.h)){ssClear();return}
+ lg.style.visibility="hidden";
+ try{const raw=await openGrant(s.h,s.g);ssTouch();start(raw,false)}
+ catch(e){console.warn("Sessão não restaurada:",e);ssClear();G=A=MK=ME=null;lg.style.visibility="";setTimeout(()=>document.getElementById("lgu")?.focus(),50)}})();
+
+function start(raw,isLogin){
  document.getElementById("dataJSON").textContent=JSON.stringify(raw);
  const sup=G.perfil==="SUPER";
  const css=document.createElement("style");css.textContent=(sup?"":"#bImp,#bSave{display:none!important}")+(G.exporta?"":".xb,#dlBar{display:none!important}");document.head.appendChild(css);
@@ -612,12 +628,13 @@ function start(raw){
  const s=document.createElement("script");s.textContent=document.getElementById("appSrc").textContent;document.body.appendChild(s);
  lg.remove();document.body.classList.add("authOk");
  document.getElementById("bOut").addEventListener("click",()=>sair(false));
- presStart(ME,G.login);
+ presStart(ME,G.login,isLogin!==false);
  let last=Date.now();["click","keydown","mousemove","wheel"].forEach(e=>document.addEventListener(e,()=>last=Date.now(),{passive:true}));
- setInterval(()=>{if(Date.now()-last>IDLE)sair(true)},30000);
+ setInterval(()=>{if(Date.now()-last>IDLE)sair(true);else ssTouch(last)},30000);
  if(sup)setupAdm();
 }
 async function sair(exp){if(!exp&&typeof DIRTY!=="undefined"&&DIRTY&&!confirm("Há alterações não salvas no arquivo. Sair mesmo assim?"))return;
+ ssClear();
  if(presTimer){clearInterval(presTimer);presTimer=null}presLeave(ME);
  if(sbCfg()&&ME)await Promise.race([sbLeave(ME,true),new Promise(r=>setTimeout(r,450))]);
  logLocal(G?G.login:"-",exp?"SESSÃO EXPIRADA":"LOGOUT");try{DIRTY=false}catch(e){}G=A=MK=null;document.body.innerHTML="";location.reload()}
@@ -779,6 +796,7 @@ async function admClick(ev){const b=ev.target.closest("[data-a]");if(!b||b.tagNa
    if(per==="PARCEIRA"){if(!eid)return"Selecione a empresa parceira.";const o=A.users.find(x=>x!==u&&x.perfil==="PARCEIRA"&&x.emp===eid);if(o)return"Esta empresa já possui o login "+o.login+" (um login por empresa).";}
    const old=u.h;if(h!==old){LS.set("painel_lock_"+h,{f:0,t:0});presMigrate(old,h,login);if(sbCfg()){sbLeave(old,false);if(old===ME)sbPing(h,true)}if(old===ME)ME=h}
    Object.assign(u,{h,login,nome:V(r,"nome")||login,perfil:per,emp:per==="PARCEIRA"?eid:null,exporta:V(r,"exp")==="1",alterado:now()});
+   if(h===ME){G.login=login;G.nome=u.nome;ssSave(ME,G)}
    dlgClose();await commit("USUÁRIO ALTERADO",`${login} · ${PERFIL[per]}`,"Usuário alterado")});return;
  case"editEmp":dlg("🏢 Editar empresa",`<label>NOME DA EMPRESA<input name="nome" value="${esc(emp.nome)}" maxlength="60"></label>`,"Salvar",async r=>{const n=V(r,"nome").toUpperCase();if(!n)return"Informe o nome.";
    if(A.empresas.some(x=>x!==emp&&x.nome.toUpperCase()===n))return"Já existe empresa com esse nome.";const ant=emp.nome;emp.nome=n;dlgClose();await commit("EMPRESA ALTERADA",`${ant} → ${n}`,"Empresa alterada")});return;
