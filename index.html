@@ -139,6 +139,35 @@ tr.city td{border-top:2px solid #E5E7EB}tbody tr:hover td.s1,tbody tr:hover td.s
 #admx .axcc{max-width:320px;font-size:11px;color:#334155}#admx .axac{min-width:300px}#admx .axmut{color:#94A3B8}
 #admx .axs{background:#fff;color:#E30613;border:1px solid #E30613;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer;margin:1px}#admx .axd{color:#fff;background:#991B1B;border-color:#991B1B}
 #admx .axon{color:#166534;font-weight:800}#admx .axoff{color:#B91C1C;font-weight:800}
+#admx .axuh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
+#admx .axuh-t{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#admx .axuh-r{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#admx .axsum{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+#admx .axsc{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.2;border:1px solid #E2E8F0;background:#F8FAFC;color:#334155;font-variant-numeric:tabular-nums}
+#admx .axsc.on{background:#F0FDF4;border-color:#BBF7D0;color:#15803D}
+#admx .axsc.off{background:#FEF2F2;border-color:#FECACA;color:#B91C1C}
+#admx .axloc{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:700;background:#F1F5F9;color:#475569;border:1px solid #E2E8F0;cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
+#admx .axloc:hover{background:#E2E8F0}
+#admx .axloc.ok{background:#ECFDF5;color:#047857;border-color:#A7F3D0}
+#admx .axloc.err{background:#FFFBEB;color:#B45309;border-color:#FDE68A}
+#admx .axref{border:1px solid #CBD5E1;background:#fff;color:#334155;border-radius:6px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer;line-height:1.2}
+#admx .axref:hover{border-color:#E30613;color:#E30613}
+#admx .axpf{display:inline-flex;background:#F1F5F9;border-radius:7px;padding:2px;gap:2px}
+#admx .axpf button{border:0;background:transparent;padding:4px 9px;border-radius:5px;font-size:11px;font-weight:700;color:#64748B;cursor:pointer;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}
+#admx .axpf button:hover{color:#0F172A}
+#admx .axpf button.on{background:#fff;color:#0F172A;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+#admx .axpf button:focus-visible{outline:2px solid #E30613;outline-offset:1px}
+#admx .axpr{white-space:nowrap;min-width:132px}
+#admx .axpb{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.4}
+#admx .axpb.on{background:#DCFCE7;color:#15803D;border:1px solid #BBF7D0}
+#admx .axpb.off{background:#FEE2E2;color:#B91C1C;border:1px solid #FECACA}
+#admx .axdot{width:8px;height:8px;border-radius:50%;flex:none}
+#admx .axpb.on .axdot{background:#16A34A;box-shadow:0 0 0 3px rgba(22,163,74,.22);animation:axPulse 2s ease-in-out infinite}
+#admx .axpb.off .axdot{background:#DC2626;box-shadow:0 0 0 3px rgba(220,38,38,.14)}
+#admx .axts{display:block;margin-top:3px;font-size:10.5px;color:#64748B;font-weight:500;font-variant-numeric:tabular-nums}
+#admx .axempty{text-align:center!important;padding:18px 12px!important;color:#64748B;font-size:12px}
+@keyframes axPulse{0%,100%{box-shadow:0 0 0 2px rgba(22,163,74,.28)}50%{box-shadow:0 0 0 5px rgba(22,163,74,.08)}}
+@media(prefers-reduced-motion:reduce){#admx .axpb.on .axdot{animation:none}}
 #admx .axcod{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px}#admx .axcod span{background:#F1F5F9;border:1px solid #E2E8F0;border-radius:5px;padding:3px 8px;font-size:11px;font-weight:700}
 #admx .axleg{padding:10px 14px;font-size:12px;line-height:1.7;color:#334155;border-top:1px solid #E5E7EB}
 #axDlg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:70;align-items:flex-start;justify-content:center;padding:40px 12px;overflow:auto}
@@ -192,6 +221,7 @@ tr.city td{border-top:2px solid #E5E7EB}tbody tr:hover td.s1,tbody tr:hover td.s
 <div id="dlBar" role="status" aria-live="polite"><span id="dlInfo"></span><button type="button" id="dlX">Baixar .xlsx</button><button type="button" id="dlC">Baixar .csv (Excel)</button><button type="button" id="dlS">Salvar como…</button><button type="button" id="dlP">Copiar p/ Excel</button><button type="button" id="dlClose" aria-label="Fechar">✕</button></div>
 <script id="dataJSON" type="application/json">null</script>
 <script id="metaJSON" type="application/json">{"atualizado":"18/12/2026 10:23","fonte":"MODELO_INDICADORES_por_Area.xlsx"}</script>
+<script id="sbJSON" type="application/json">{"url":"https://oaujgytebpbgwjzafjvv.supabase.co","key":"sb_publishable_UlWAEHXNKN7nZGXLnh9X8A_B-akOws8","stamp":1797953136000}</script>
 <script type="text/x-app" id="appSrc">
 const TEMPLATE="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
 let RAW;try{RAW=JSON.parse(document.getElementById("dataJSON").textContent)}catch(e){RAW=null}
@@ -470,6 +500,68 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const now=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 const logLocal=(login,ev)=>{const l=LS.get("painel_log",[]);l.unshift({quando:now(),login,evento:ev});LS.set("painel_log",l.slice(0,1000))};
+const PRESKEY="painel_presenca_v1",SBKEY="painel_sb_v1",PRES_TTL=45e3,PRES_BEAT=15e3;
+const TABID=(typeof crypto!=="undefined"&&crypto.randomUUID)?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36);
+let presTimer=null,presChan=null,PRES_FILT="all",SB={url:"",key:"",stamp:0},SB_STATE="local",SB_ERR="",SB_CACHE=new Map(),SB_BUSY=false;
+const sbNormUrl=u=>String(u||"").trim().replace(/\/rest\/v1\/?$/i,"").replace(/\/+$/,"");
+try{const f=JSON.parse(document.getElementById("sbJSON")?.textContent||"{}");if(f&&f.url&&f.key)SB={url:sbNormUrl(f.url),key:String(f.key).trim(),stamp:+f.stamp||0}}catch(e){}
+{const ls=LS.get(SBKEY,null);if(ls&&(+ls.stamp||0)>(SB.stamp||0))SB={url:sbNormUrl(ls.url),key:String(ls.key||"").trim(),stamp:+ls.stamp||0}}
+const sbCfg=()=>SB&&SB.url&&SB.key?SB:null;
+async function sbRpc(fn,body,keepalive,cfgOverride){
+ const c=cfgOverride||sbCfg();if(!c||!c.url||!c.key)return{ok:false,skip:true};
+ const ctl=(!keepalive&&typeof AbortController!=="undefined")?new AbortController():null;
+ const tm=ctl?setTimeout(()=>ctl.abort(),8000):null;
+ try{const res=await fetch(c.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"Content-Type":"application/json",apikey:c.key,Authorization:"Bearer "+c.key},body:JSON.stringify(body||{}),keepalive:!!keepalive,signal:ctl?ctl.signal:undefined});
+  if(!res.ok){const txt=await res.text().catch(()=>"");throw new Error(`HTTP ${res.status}${txt?": "+txt.slice(0,140):""}`)}
+  const txt=await res.text();const data=txt?JSON.parse(txt):null;
+  if(!cfgOverride){SB_STATE="ok";SB_ERR=""}
+  return{ok:true,data}}
+ catch(e){if(!cfgOverride){SB_STATE="err";SB_ERR=e&&e.message||String(e)}return{ok:false,err:e&&e.message||String(e)}}
+ finally{if(tm)clearTimeout(tm)}
+}
+async function sbPing(h,isLogin){if(!h||!sbCfg())return;await sbRpc("presenca_ping",{p_user_hash:h,p_session_id:TABID,p_is_login:!!isLogin},false)}
+function sbLeave(h,keepalive){if(!h||!sbCfg())return Promise.resolve();return sbRpc("presenca_leave",{p_user_hash:h,p_session_id:TABID},keepalive!==false)}
+async function sbFetch(){if(!sbCfg()){SB_STATE="local";SB_CACHE.clear();return false}if(SB_BUSY)return false;SB_BUSY=true;
+ try{const r=await sbRpc("presenca_list",{},false);
+  if(r.ok&&Array.isArray(r.data)){const mp=new Map();r.data.forEach(x=>{if(!x||!x.user_hash)return;mp.set(x.user_hash,{online:!!x.online,lastLogin:x.last_login?Date.parse(x.last_login)||0:0,lastSeen:x.last_seen?Date.parse(x.last_seen)||0:0})});SB_CACHE=mp;return true}
+  return false}
+ finally{SB_BUSY=false}}
+const parseDt=s=>{const m=String(s||"").match(/(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})(?::(\d{2}))?/);return m?new Date(+m[3],+m[2]-1,+m[1],+m[4],+m[5],+(m[6]||0)).getTime():0};
+const fmtTs=ms=>{if(!ms)return"";const d=new Date(ms),p=n=>String(n).padStart(2,"0");return`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`};
+const presRead=()=>{const v=LS.get(PRESKEY,null);return v&&typeof v==="object"&&v.byHash?v:{byHash:{}}};
+const presWrite=p=>{LS.set(PRESKEY,p);try{if(presChan)presChan.postMessage({t:Date.now()})}catch(e){}};
+const presPrune=(p,ts)=>{let chg=false;for(const k in p.byHash){const ss=p.byHash[k].sessions;if(!ss)continue;for(const tid in ss){if(ts-ss[tid]>PRES_TTL){delete ss[tid];chg=true}}}return chg};
+function presTouch(h,login,isLogin){if(!h)return;const ts=Date.now(),p=presRead();presPrune(p,ts);
+ const rec=p.byHash[h]||(p.byHash[h]={login:login||"",lastLogin:0,lastSeen:0,sessions:{}});
+ if(login)rec.login=login;if(isLogin||!rec.lastLogin)rec.lastLogin=ts;rec.lastSeen=ts;
+ rec.sessions=rec.sessions||{};rec.sessions[TABID]=ts;presWrite(p)}
+function presLeave(h){if(!h)return;const ts=Date.now(),p=presRead(),rec=p.byHash[h];if(!rec)return;
+ if(rec.sessions)delete rec.sessions[TABID];rec.lastSeen=ts;presPrune(p,ts);presWrite(p)}
+function presMigrate(oldH,newH,login){if(!oldH||!newH||oldH===newH)return;const p=presRead();if(!p.byHash[oldH])return;
+ p.byHash[newH]=Object.assign({},p.byHash[oldH],{login:login||p.byHash[oldH].login});delete p.byHash[oldH];presWrite(p)}
+function presDrop(h){if(!h)return;const p=presRead();if(!p.byHash[h])return;delete p.byHash[h];presWrite(p)}
+function presNotify(){try{if(typeof window.__presDraw==="function")window.__presDraw()}catch(e){}}
+function presStart(h,login){
+ try{if(typeof BroadcastChannel!=="undefined"&&!presChan){presChan=new BroadcastChannel("painel_presenca_ch");presChan.onmessage=presNotify}}catch(e){}
+ presTouch(h,login,true);sbPing(h,true).then(()=>{if(sbCfg())sbFetch().then(presNotify)});
+ if(presTimer)clearInterval(presTimer);
+ presTimer=setInterval(()=>{if(ME){presTouch(ME,G?G.login:login,false);sbPing(ME,false)}},PRES_BEAT);
+ window.addEventListener("storage",e=>{if(e.key===PRESKEY||e.key==="painel_log")presNotify()});
+ window.addEventListener("pagehide",()=>{if(ME){presLeave(ME);sbLeave(ME,true)}});
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ME){presTouch(ME,G?G.login:login,false);sbPing(ME,false).then(()=>sbFetch().then(presNotify));presNotify()}});
+}
+function presLogMap(){const mp={};const l=LS.get("painel_log",[]);
+ for(const x of l){if(!x||!x.login||x.evento!=="LOGIN OK")continue;const k=String(x.login).trim().toLowerCase(),ms=parseDt(x.quando);
+  if(ms&&(!mp[k]||ms>mp[k].ms))mp[k]={ms,str:x.quando}}
+ return mp}
+function presInfo(u,p,lm,ts){const rec=p.byHash[u.h]||null,ss=rec&&rec.sessions?rec.sessions:{};
+ const localOn=Object.values(ss).some(t=>ts-t<=PRES_TTL);
+ const rem=SB_STATE==="ok"?SB_CACHE.get(u.h):null;
+ const online=SB_STATE==="ok"?(!!(rem&&rem.online)||u.h===ME):localOn;
+ const lg=lm[String(u.login||"").trim().toLowerCase()];
+ const lastLogin=Math.max(rec&&rec.lastLogin||0,lg?lg.ms:0,rem&&rem.lastLogin||0);
+ const lastSeen=Math.max(rec&&rec.lastSeen||0,lastLogin,rem&&rem.lastSeen||0);
+ return{online,lastLogin,lastSeen,hasLogin:lastLogin>0}}
 const pwOk=p=>p.length>=8&&/[A-Za-z]/.test(p)&&/\d/.test(p);
 const RULE="mínimo 8 caracteres, com letras e números";
 const WORDS="sol mar lua rio onda vento pedra folha cafe mel ponte trilha nuvem areia coral farol brisa cacto manga caju tigre lobo gato urso verde azul rosa ouro prata raio chuva monte vale ilha porto barco remo vela flor uva pera kiwi cobre jade sal pinho cedro ipe arara tucano boto jacare peixe concha duna serra lago fogo terra noite aurora cometa astro selva campo".split(" ");
@@ -520,11 +612,14 @@ function start(raw){
  const s=document.createElement("script");s.textContent=document.getElementById("appSrc").textContent;document.body.appendChild(s);
  lg.remove();document.body.classList.add("authOk");
  document.getElementById("bOut").addEventListener("click",()=>sair(false));
+ presStart(ME,G.login);
  let last=Date.now();["click","keydown","mousemove","wheel"].forEach(e=>document.addEventListener(e,()=>last=Date.now(),{passive:true}));
  setInterval(()=>{if(Date.now()-last>IDLE)sair(true)},30000);
  if(sup)setupAdm();
 }
-function sair(exp){if(!exp&&typeof DIRTY!=="undefined"&&DIRTY&&!confirm("Há alterações não salvas no arquivo. Sair mesmo assim?"))return;
+async function sair(exp){if(!exp&&typeof DIRTY!=="undefined"&&DIRTY&&!confirm("Há alterações não salvas no arquivo. Sair mesmo assim?"))return;
+ if(presTimer){clearInterval(presTimer);presTimer=null}presLeave(ME);
+ if(sbCfg()&&ME)await Promise.race([sbLeave(ME,true),new Promise(r=>setTimeout(r,450))]);
  logLocal(G?G.login:"-",exp?"SESSÃO EXPIRADA":"LOGOUT");try{DIRTY=false}catch(e){}G=A=MK=null;document.body.innerHTML="";location.reload()}
 /* =============== ADMINISTRAÇÃO GERAL (somente SUPER ADMINISTRADOR) =============== */
 const rep=(src,id,val)=>{const a='<script id="'+id+'" type="application/json">',i=src.indexOf(a);if(i<0)throw new Error("Marcador "+id+" não encontrado");const j=src.indexOf("</"+"script>",i);return src.slice(0,i+a.length)+val+src.slice(j)};
@@ -539,7 +634,7 @@ async function reseal(){
   users.push({h:u.h,s:u.s,w:u.w});grants[u.h]=await enc(await aes(b2u(u.uk)),te.encode(JSON.stringify(g)))}
  const NS={v:3,stamp:Date.now(),it:ST.it,meses:{EMPRESAS:RAW.EMPRESAS.meses,LOGINS:RAW.LOGINS.meses},users,grants,data,adm:await enc(MK,await gz(JSON.stringify(A)))};
  ST=NS;
- SEALED=rep(rep(PRIS,"secJSON",JSON.stringify(NS)),"metaJSON",JSON.stringify(META).replace(/</g,"\\u003c"));
+ SEALED=rep(rep(rep(PRIS,"secJSON",JSON.stringify(NS)),"metaJSON",JSON.stringify(META).replace(/</g,"\\u003c")),"sbJSON",JSON.stringify(SB).replace(/</g,"\\u003c"));
  if(!LS.set(LSKEY,NS)){const{data:_,...sem}=NS;LS.set(LSKEY,sem)}
 }
 function audit(ev,det){A.audit.unshift({quando:now(),login:G.login,evento:ev,detalhe:det||""});A.audit=A.audit.slice(0,2000)}
@@ -561,16 +656,18 @@ function setupAdm(){
  const b=document.getElementById("bSave"),nb=b.cloneNode(true);b.replaceWith(nb);nb.addEventListener("click",save);
  window.__painelSave=save;
  const m=document.createElement("div");m.id="admx";m.innerHTML=ADMHTML;document.body.appendChild(m);
- document.getElementById("bAdm").addEventListener("click",()=>{m.style.display="block";tab("usu")});
+ document.getElementById("bAdm").addEventListener("click",()=>{m.style.display="block";tab("usu");if(sbCfg())sbFetch().then(drawAdm)});
  m.addEventListener("click",admClick);m.addEventListener("change",admChange);
  document.getElementById("axFiltro").addEventListener("input",drawLog);
  document.getElementById("axDlgF").addEventListener("submit",e=>{e.preventDefault();dlgOk()});
+ window.__presDraw=()=>{if(m.style.display==="block"&&TAB==="usu")drawAdm()};
+ setInterval(()=>{if(m.style.display==="block"&&TAB==="usu"){if(sbCfg())sbFetch().then(drawAdm);else drawAdm()}},10000);
 }
 const ADMHTML=`<div class="axh"><b>⚙ ADMINISTRAÇÃO GERAL DE ACESSOS</b><div class="axr"><button type="button" class="axb" data-a="save">💾 Salvar painel</button><button type="button" class="axb ol" data-a="close">✕ Voltar ao painel</button></div></div>
 <div class="axbar"><button type="button" class="axb" data-a="novoUsu">➕ NOVO USUÁRIO</button><button type="button" class="axb" data-a="novaPar">🏢 NOVA PARCEIRA</button><button type="button" class="axb ol2" data-a="minhaSenha">🔑 ALTERAR MINHA SENHA</button><button type="button" class="axb ol2" data-a="tab" data-t="emp">GERENCIAR EMPRESAS</button><button type="button" class="axb ol2" data-a="tab" data-t="per">GERENCIAR PERMISSÕES</button><span id="axMsg" role="status" aria-live="polite"></span></div>
 <div class="axtabs"><button type="button" data-a="tab" data-t="usu">USUÁRIOS</button><button type="button" data-a="tab" data-t="emp">EMPRESAS E CÓDIGOS</button><button type="button" data-a="tab" data-t="per">PERMISSÕES</button><button type="button" data-a="tab" data-t="log">HISTÓRICO</button></div>
 <div class="axw">
-<div class="axc" data-p="usu"><h3>👤 Usuários <span>· as senhas não ficam gravadas, apenas verificadores criptografados</span></h3><div class="axt"><table><thead><tr><th>EMPRESA</th><th>LOGIN</th><th>PERFIL</th><th>CÓDIGOS</th><th>STATUS</th><th>AÇÕES</th></tr></thead><tbody id="axU"></tbody></table></div></div>
+<div class="axc" data-p="usu"><h3 class="axuh"><div class="axuh-t">👤 Usuários <span>· as senhas não ficam gravadas, apenas verificadores criptografados</span></div><div class="axuh-r"><span class="axsum"><span class="axsc on" title="Usuários com sessão ativa"><span class="axdot" style="background:#16A34A"></span><b id="axPOn">0</b> online</span><span class="axsc off" title="Usuários sem sessão ativa"><span class="axdot" style="background:#DC2626"></span><b id="axPOff">0</b> offline</span><button type="button" class="axloc" id="axSbBtn" data-a="sbCfg" title="Clique para configurar a sincronização em tempo real via Supabase">☁ Configurar Supabase</button><button type="button" class="axref" id="axSbRef" data-a="sbRef" title="Atualizar presença agora" style="display:none">↻ Atualizar</button></span><span class="axpf" id="axPf" role="group" aria-label="Filtrar por presença"><button type="button" data-a="pfilt" data-f="all" class="on">Todos</button><button type="button" data-a="pfilt" data-f="on">Online</button><button type="button" data-a="pfilt" data-f="off">Offline</button><button type="button" data-a="pfilt" data-f="seen">Já acessaram</button></span></div></h3><div class="axt"><table><thead><tr><th>EMPRESA</th><th>LOGIN</th><th>PERFIL</th><th>CÓDIGOS</th><th>STATUS</th><th>PRESENÇA</th><th>AÇÕES</th></tr></thead><tbody id="axU"></tbody></table></div></div>
 <div class="axc" data-p="emp"><h3>🏢 Empresas parceiras e códigos operacionais</h3><div class="axt"><table><thead><tr><th>EMPRESA</th><th>LOGIN</th><th>CÓDIGOS VINCULADOS</th><th>AÇÕES</th></tr></thead><tbody id="axE"></tbody></table></div>
 <h3>🔒 Códigos sem empresa parceira <span>· visíveis apenas para SUPER ADMINISTRADOR e ADMINISTRADOR CLARO (ex.: TIME = próprios)</span></h3><div id="axSem" class="axcod"></div></div>
 <div class="axc" data-p="per"><h3>🛡 Permissões por usuário <span>· alterações aplicadas imediatamente</span></h3><div class="axt"><table><thead><tr><th>LOGIN</th><th>EMPRESA</th><th>PERFIL</th><th>EXPORTAÇÃO</th><th>STATUS</th></tr></thead><tbody id="axP"></tbody></table></div>
@@ -583,8 +680,21 @@ function tab(t){TAB=t;document.querySelectorAll("#admx [data-p]").forEach(p=>p.s
 const codesTxt=cs=>cs.length?esc(cs.join(", ")):'<i class="axmut">nenhum</i>';
 function drawAdm(){if(!A||!document.getElementById("axU"))return;
  const ord={SUPER:0,CLARO:1,PARCEIRA:2},L=A.users.slice().sort((a,b)=>ord[a.perfil]-ord[b.perfil]||(empOf(a)?.nome||"").localeCompare(empOf(b)?.nome||"")||a.login.localeCompare(b.login));
- document.getElementById("axU").innerHTML=L.map(u=>{const e=empOf(u),par=u.perfil==="PARCEIRA";return`<tr><td><b>${par?esc(e?e.nome:"—"):"CLARO"}</b></td><td><b>${esc(u.login)}</b><br><small>${esc(u.nome)}</small></td><td>${PERFIL[u.perfil]}</td><td class="axcc">${par?codesTxt(e?e.codes:[]):"TODOS"}</td><td class="${u.ativo?"axon":"axoff"}">${u.ativo?"ATIVO":"INATIVO"}</td>
- <td class="axac"><button type="button" class="axs" data-a="editUsu" data-h="${u.h}">Editar usuário</button><button type="button" class="axs" data-a="altSenha" data-h="${u.h}">Alterar senha</button><button type="button" class="axs" data-a="redSenha" data-h="${u.h}">Redefinir senha</button><button type="button" class="axs" data-a="status" data-h="${u.h}">${u.ativo?"Desativar":"Ativar"}</button><button type="button" class="axs axd" data-a="delUsu" data-h="${u.h}">Excluir</button>${par&&e?`<button type="button" class="axs" data-a="editEmp" data-e="${e.id}">Editar empresa</button><button type="button" class="axs" data-a="editCod" data-e="${e.id}">Editar códigos</button>`:""}</td></tr>`}).join("");
+ const nowTs=Date.now(),pData=presRead();if(presPrune(pData,nowTs))presWrite(pData);const lMap=presLogMap();
+ const PM=new Map();let cntOn=0,cntOff=0;
+ L.forEach(u=>{const inf=presInfo(u,pData,lMap,nowTs);PM.set(u.h,inf);if(inf.online)cntOn++;else cntOff++});
+ const eOn=document.getElementById("axPOn"),eOff=document.getElementById("axPOff");if(eOn)eOn.textContent=cntOn;if(eOff)eOff.textContent=cntOff;
+ const sbBt=document.getElementById("axSbBtn"),sbRf=document.getElementById("axSbRef");
+ if(sbBt){const has=!!sbCfg();sbBt.className="axloc"+(has?(SB_STATE==="ok"?" ok":SB_STATE==="err"?" err":""):"");
+  sbBt.textContent=!has?"☁ Este navegador · Configurar Supabase":SB_STATE==="ok"?"☁ Supabase conectado":SB_STATE==="err"?"⚠ Supabase offline · local":"☁ Conectando Supabase...";
+  sbBt.title=!has?"Clique para conectar ao Supabase e ver usuários online de qualquer computador":SB_STATE==="err"?("Falha ao consultar Supabase: "+SB_ERR+" (clique para revisar)"):"Clique para editar a configuração do Supabase";
+  if(sbRf)sbRf.style.display=has?"":"none"}
+ document.querySelectorAll('#axPf button[data-f]').forEach(bt=>bt.classList.toggle("on",bt.dataset.f===PRES_FILT));
+ const LF=L.filter(u=>{const inf=PM.get(u.h);if(PRES_FILT==="on")return inf.online;if(PRES_FILT==="off")return!inf.online;if(PRES_FILT==="seen")return inf.hasLogin;return true});
+ document.getElementById("axU").innerHTML=LF.length?LF.map(u=>{const e=empOf(u),par=u.perfil==="PARCEIRA",inf=PM.get(u.h);
+  const sub=inf.online?`Ativo agora`:(inf.hasLogin?`Último: ${fmtTs(inf.lastSeen||inf.lastLogin)}`:"Sem acesso registrado");
+  return`<tr><td><b>${par?esc(e?e.nome:"—"):"CLARO"}</b></td><td><b>${esc(u.login)}</b><br><small>${esc(u.nome)}</small></td><td>${PERFIL[u.perfil]}</td><td class="axcc">${par?codesTxt(e?e.codes:[]):"TODOS"}</td><td class="${u.ativo?"axon":"axoff"}">${u.ativo?"ATIVO":"INATIVO"}</td><td class="axpr"><span class="axpb ${inf.online?"on":"off"}"><span class="axdot" aria-hidden="true"></span>${inf.online?"Online":"Offline"}</span><span class="axts">${esc(sub)}</span></td>
+ <td class="axac"><button type="button" class="axs" data-a="editUsu" data-h="${u.h}">Editar usuário</button><button type="button" class="axs" data-a="altSenha" data-h="${u.h}">Alterar senha</button><button type="button" class="axs" data-a="redSenha" data-h="${u.h}">Redefinir senha</button><button type="button" class="axs" data-a="status" data-h="${u.h}">${u.ativo?"Desativar":"Ativar"}</button><button type="button" class="axs axd" data-a="delUsu" data-h="${u.h}">Excluir</button>${par&&e?`<button type="button" class="axs" data-a="editEmp" data-e="${e.id}">Editar empresa</button><button type="button" class="axs" data-a="editCod" data-e="${e.id}">Editar códigos</button>`:""}</td></tr>`}).join(""):`<tr><td colspan="7" class="axempty">Nenhum usuário encontrado para este filtro de presença.</td></tr>`;
  document.getElementById("axE").innerHTML=A.empresas.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).map(e=>{const u=loginEmp(e);return`<tr><td><b>${esc(e.nome)}</b></td><td>${u?esc(u.login)+(u.ativo?"":' <span class="axoff">(inativo)</span>'):'<i class="axmut">sem login</i>'}</td><td class="axcc">${codesTxt(e.codes)}</td><td class="axac"><button type="button" class="axs" data-a="editEmp" data-e="${e.id}">Editar empresa</button><button type="button" class="axs" data-a="editCod" data-e="${e.id}">Editar códigos</button><button type="button" class="axs axd" data-a="delEmp" data-e="${e.id}">Excluir empresa</button></td></tr>`}).join("");
  const sem=allCodes().filter(c=>!donoCod(c));document.getElementById("axSem").innerHTML=sem.length?sem.map(c=>`<span>${esc(c)}</span>`).join(""):'<i class="axmut">nenhum</i>';
  document.getElementById("axP").innerHTML=L.map(u=>{const e=empOf(u);return`<tr><td><b>${esc(u.login)}</b></td><td>${u.perfil==="PARCEIRA"?esc(e?e.nome:"—"):"CLARO"}</td><td><select data-c="perfil" data-h="${u.h}">${["SUPER","CLARO","PARCEIRA"].map(p=>`<option value="${p}"${u.perfil===p?" selected":""}>${PERFIL[p]}</option>`).join("")}</select></td><td><select data-c="exporta" data-h="${u.h}"><option value="1"${u.exporta?" selected":""}>Habilitada</option><option value="0"${u.exporta?"":" selected"}>Bloqueada</option></select></td><td class="${u.ativo?"axon":"axoff"}">${u.ativo?"ATIVO":"INATIVO"}</td></tr>`}).join("");
@@ -622,6 +732,23 @@ async function admClick(ev){const b=ev.target.closest("[data-a]");if(!b||b.tagNa
  case"close":document.getElementById("admx").style.display="none";return;
  case"save":await window.__painelSave();return;
  case"tab":tab(b.dataset.t);return;
+ case"pfilt":PRES_FILT=b.dataset.f||"all";drawAdm();return;
+ case"sbRef":if(sbCfg()){b.disabled=true;await sbFetch();drawAdm();b.disabled=false}return;
+ case"sbCfg":dlg("☁ Presença em nuvem (Supabase)",`<p class="axw1">Conecte um projeto gratuito do <b>Supabase</b> para ver usuários online e offline em tempo real de qualquer computador (inclusive no GitHub Pages). Apenas hashes SHA-256 são enviados — nenhum login em texto puro, senha ou dado do painel vai para o Supabase.</p>
+   <label>PROJECT URL<input name="url" value="${esc(SB.url||"")}" placeholder="https://xxxxxxxxxxxx.supabase.co"></label>
+   <label>ANON / PUBLISHABLE KEY<input name="key" value="${esc(SB.key||"")}" placeholder="eyJhbGciOi... ou sb_publishable_..."></label>
+   ${SB_STATE==="err"&&SB_ERR?`<p class="axw1" style="color:#B91C1C"><b>Último erro:</b> ${esc(SB_ERR)}</p>`:""}
+   <p class="axw1">Deixe ambos os campos em branco para voltar ao modo local (apenas este navegador).</p>`,"Testar e salvar",async r=>{
+   const url=sbNormUrl(V(r,"url")),key=V(r,"key");
+   if(!url&&!key){SB={url:"",key:"",stamp:Date.now()};LS.set(SBKEY,SB);SB_STATE="local";SB_ERR="";SB_CACHE.clear();await reseal();DIRTY=true;document.getElementById("bSave")?.classList.add("pulse");drawAdm();toast("☁ Supabase desconectado · modo local ativo. Clique em 💾 Salvar painel para gravar no HTML.");return}
+   if(!/^https:\/\/[a-z0-9.-]+/i.test(url))return"Informe uma URL válida começando com https://";
+   if(key.length<20)return"Informe a chave pública (anon / publishable) válida do Supabase.";
+   const t=await sbRpc("presenca_list",{},false,{url,key});
+   if(!t.ok)return"Não foi possível conectar ao Supabase ("+(t.err||"erro")+"). Confira URL, chave e se o SQL foi executado.";
+   SB={url,key,stamp:Date.now()};LS.set(SBKEY,SB);SB_STATE="ok";SB_ERR="";
+   await reseal();DIRTY=true;document.getElementById("bSave")?.classList.add("pulse");
+   await sbPing(ME,true);await sbFetch();drawAdm();
+   toast("✅ Supabase conectado! Clique em 💾 Salvar painel e publique o index.html no GitHub.");return});return;
  case"dlgX":dlgClose();return;
  case"gerar":{const r0=b.closest("form"),bn=r0.querySelector('[name="nome"]')?.value||r0.querySelector('[name="login"]')?.value||"";const p=genPw(bn||undefined);const r=b.closest("form");r.querySelector('[name="p1"]').value=p;r.querySelector('[name="p2"]').value=p;return}
  case"copiar":{const i=document.getElementById("axPwShow");i.select();try{await navigator.clipboard.writeText(i.value)}catch(e){document.execCommand("copy")}b.textContent="Copiado ✓";return}
@@ -637,7 +764,7 @@ async function admClick(ev){const b=ev.target.closest("[data-a]");if(!b||b.tagNa
  case"status":{if(u.ativo&&ultimoSuper(u)){toast("Não é permitido desativar o último SUPER ADMINISTRADOR ativo.",true);return}if(u.ativo&&u.h===ME){toast("Você não pode desativar o próprio usuário.",true);return}
   if(!confirm(`${u.ativo?"Desativar":"Ativar"} o usuário "${u.login}"?`))return;u.ativo=!u.ativo;u.alterado=now();await commit(u.ativo?"USUÁRIO ATIVADO":"USUÁRIO DESATIVADO",u.login,u.ativo?"Usuário ativado":"Usuário desativado");return}
  case"delUsu":{if(ultimoSuper(u)){toast("Não é permitido excluir o último SUPER ADMINISTRADOR ativo.",true);return}if(u.h===ME){toast("Você não pode excluir o próprio usuário.",true);return}
-  if(!confirm(`Excluir definitivamente o usuário "${u.login}"?`))return;A.users=A.users.filter(x=>x!==u);await commit("USUÁRIO EXCLUÍDO",u.login,"Usuário excluído");return}
+  if(!confirm(`Excluir definitivamente o usuário "${u.login}"?`))return;A.users=A.users.filter(x=>x!==u);presDrop(u.h);await commit("USUÁRIO EXCLUÍDO",u.login,"Usuário excluído");return}
  case"editUsu":dlg("✏ Editar usuário · "+u.login,`<label>LOGIN<input name="login" value="${esc(u.login)}" maxlength="60"></label><label>NOME<input name="nome" value="${esc(u.nome)}" maxlength="80"></label>
    <label>PERFIL<select name="perfil">${["SUPER","CLARO","PARCEIRA"].map(p=>`<option value="${p}"${u.perfil===p?" selected":""}>${PERFIL[p]}</option>`).join("")}</select></label>${empSelect(u.emp)}
    <label>EXPORTAÇÃO<select name="exp"><option value="1"${u.exporta?" selected":""}>Habilitada</option><option value="0"${u.exporta?"":" selected"}>Bloqueada</option></select></label>`,"Salvar",async r=>{
@@ -645,7 +772,7 @@ async function admClick(ev){const b=ev.target.closest("[data-a]");if(!b||b.tagNa
    const h=await sha(login);if(h!==u.h&&A.users.some(x=>x.h===h))return"Login já existe.";
    if(per!=="SUPER"&&ultimoSuper(u))return"É necessário manter ao menos um SUPER ADMINISTRADOR ativo.";
    if(per==="PARCEIRA"){if(!eid)return"Selecione a empresa parceira.";const o=A.users.find(x=>x!==u&&x.perfil==="PARCEIRA"&&x.emp===eid);if(o)return"Esta empresa já possui o login "+o.login+" (um login por empresa).";}
-   const old=u.h;if(h!==old){LS.set("painel_lock_"+h,{f:0,t:0});if(old===ME)ME=h}
+   const old=u.h;if(h!==old){LS.set("painel_lock_"+h,{f:0,t:0});presMigrate(old,h,login);if(sbCfg()){sbLeave(old,false);if(old===ME)sbPing(h,true)}if(old===ME)ME=h}
    Object.assign(u,{h,login,nome:V(r,"nome")||login,perfil:per,emp:per==="PARCEIRA"?eid:null,exporta:V(r,"exp")==="1",alterado:now()});
    dlgClose();await commit("USUÁRIO ALTERADO",`${login} · ${PERFIL[per]}`,"Usuário alterado")});return;
  case"editEmp":dlg("🏢 Editar empresa",`<label>NOME DA EMPRESA<input name="nome" value="${esc(emp.nome)}" maxlength="60"></label>`,"Salvar",async r=>{const n=V(r,"nome").toUpperCase();if(!n)return"Informe o nome.";
