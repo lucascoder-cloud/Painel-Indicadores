@@ -690,7 +690,12 @@ function drawAdm(){if(!A||!document.getElementById("axU"))return;
   sbBt.title=!has?"Clique para conectar ao Supabase e ver usuários online de qualquer computador":SB_STATE==="err"?("Falha ao consultar Supabase: "+SB_ERR+" (clique para revisar)"):"Clique para editar a configuração do Supabase";
   if(sbRf)sbRf.style.display=has?"":"none"}
  document.querySelectorAll('#axPf button[data-f]').forEach(bt=>bt.classList.toggle("on",bt.dataset.f===PRES_FILT));
- const LF=L.filter(u=>{const inf=PM.get(u.h);if(PRES_FILT==="on")return inf.online;if(PRES_FILT==="off")return!inf.online;if(PRES_FILT==="seen")return inf.hasLogin;return true});
+ const LF=L.filter(u=>{const inf=PM.get(u.h);if(PRES_FILT==="on")return inf.online;if(PRES_FILT==="off")return!inf.online;if(PRES_FILT==="seen")return inf.hasLogin;return true}).sort((a,b)=>{
+  const pa=PM.get(a.h),pb=PM.get(b.h);
+  if(pa.online!==pb.online)return pa.online?-1:1;
+  if(!pa.online&&pa.hasLogin!==pb.hasLogin)return pa.hasLogin?-1:1;
+  if(!pa.online&&pa.hasLogin)return(pb.lastSeen||pb.lastLogin)-(pa.lastSeen||pa.lastLogin);
+  return 0});
  document.getElementById("axU").innerHTML=LF.length?LF.map(u=>{const e=empOf(u),par=u.perfil==="PARCEIRA",inf=PM.get(u.h);
   const sub=inf.online?`Ativo agora`:(inf.hasLogin?`Último: ${fmtTs(inf.lastSeen||inf.lastLogin)}`:"Sem acesso registrado");
   return`<tr><td><b>${par?esc(e?e.nome:"—"):"CLARO"}</b></td><td><b>${esc(u.login)}</b><br><small>${esc(u.nome)}</small></td><td>${PERFIL[u.perfil]}</td><td class="axcc">${par?codesTxt(e?e.codes:[]):"TODOS"}</td><td class="${u.ativo?"axon":"axoff"}">${u.ativo?"ATIVO":"INATIVO"}</td><td class="axpr"><span class="axpb ${inf.online?"on":"off"}"><span class="axdot" aria-hidden="true"></span>${inf.online?"Online":"Offline"}</span><span class="axts">${esc(sub)}</span></td>
