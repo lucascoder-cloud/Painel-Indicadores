@@ -614,10 +614,12 @@ async function cloudPull(){
  }
  ST=sec;CLOUD_STAMP=Number(d.stamp)||+(sec.stamp||0);
  if(!LS.set(LSKEY,ST)){const{data:_,...sem}=ST;LS.set(LSKEY,sem)}
- if(d.meta&&typeof d.meta==="object"){
+   if(d.meta&&typeof d.meta==="object"){
+  const metaOut={...d.meta};
+  if(!metaOut.atualizado&&d.updated_at){const dt=new Date(d.updated_at),p=n=>String(n).padStart(2,"0");if(!isNaN(dt))metaOut.atualizado=`${p(dt.getDate())}/${p(dt.getMonth()+1)}/${dt.getFullYear()} ${p(dt.getHours())}:${p(dt.getMinutes())}`}
   const el=document.getElementById("metaJSON");
-  if(el)el.textContent=JSON.stringify(d.meta).replace(/</g,"\\u003c");
-  LS.set(METAKEY,{stamp:ST.stamp,meta:d.meta});
+  if(el)el.textContent=JSON.stringify(metaOut).replace(/</g,"\\u003c");
+  LS.set(METAKEY,{stamp:ST.stamp,meta:metaOut});
  }
  setLgSync("✓ Base atualizada pela nuvem"+(d.meta&&d.meta.atualizado?" ("+d.meta.atualizado+")":""),"ok");
  return{ok:true,updated:true}
@@ -720,7 +722,8 @@ const loginEmp=e=>A.users.find(u=>u.perfil==="PARCEIRA"&&u.emp===e.id);
 function setupAdm(){
  window.buildHTML=()=>{if(!SEALED)throw new Error("Base não criptografada");return SEALED};
  const oSalvar=salvar,oAuto=autoSave;
- const save=async()=>{try{msg("⏳ Criptografando base e acessos...");await reseal();await oSalvar()}catch(e){console.error(e);msg("❌ "+e.message,false)}};
+ const restoreMeta=prev=>{if(typeof META==="undefined")return;META={...META,atualizado:prev};if(typeof showUpd==="function")showUpd();const el=document.getElementById("metaJSON");if(el)el.textContent=JSON.stringify(META).replace(/</g,"\\u003c");LS.set(METAKEY,{stamp:ST.stamp,meta:META})};
+ const save=async()=>{const prevUpd=META.atualizado;try{META={...META,atualizado:agora()};if(typeof showUpd==="function")showUpd();msg("⏳ Criptografando base e acessos...");await reseal();await oSalvar()}catch(e){restoreMeta(prevUpd);console.error(e);msg("❌ "+e.message,false)}};
  window.autoSave=async()=>{try{await reseal();await oAuto()}catch(e){console.error(e)}};
  const b=document.getElementById("bSave"),nb=b.cloneNode(true);b.replaceWith(nb);nb.addEventListener("click",save);
  window.__painelSave=save;
@@ -736,13 +739,16 @@ function setupAdm(){
  document.getElementById("pubDlgX").addEventListener("click",closePubDlg);
  const doPublish=async(tok,rem,fromDlg)=>{
   const bp=document.getElementById("bPub"),okB=document.getElementById("pubDlgOk");
+  const prevUpd=META.atualizado;
   if(bp){bp.disabled=true;bp.textContent="⏳ Publicando..."}
   if(okB)okB.disabled=true;
   try{
+   META={...META,atualizado:agora()};if(typeof showUpd==="function")showUpd();
    msg("⏳ Criptografando e publicando na nuvem...");
    await reseal();
    const r=await sbRpc("painel_save",{p_token:tok,p_stamp:ST.stamp,p_meta:META,p_sec:ST},false,null,30000);
    if(!r.ok){
+    restoreMeta(prevUpd);
     const er=String(r.err||"erro desconhecido");
     if(/42501|inv[aá]lida|HTTP 403/i.test(er)){
      clearPubTok();openPubDlg("Senha de publicação inválida. Tente novamente.");
@@ -760,9 +766,9 @@ function setupAdm(){
    savePubTok(tok,rem);closePubDlg();
    CLOUD_STAMP=ST.stamp;CLOUD_DIRTY=false;window.__cloudSaved=true;
    if(bp)bp.classList.remove("pulse");
-   const info=`☁ Publicado na nuvem às ${agora().slice(11)} · todos os usuários já veem esta versão (use 💾 Salvar painel para backup local)`;
+   const info=`☁ Publicado na nuvem em ${META.atualizado} · todos os usuários já veem esta versão (use 💾 Salvar painel para backup local)`;
    msg(info,true);if(document.getElementById("admx")?.style.display==="block")toast("✅ "+info)
-  }catch(e){console.error(e);const txt="Erro ao publicar: "+(e.message||e);if(fromDlg)document.getElementById("pubDlgE").textContent=txt;msg("❌ "+txt,false)}
+  }catch(e){restoreMeta(prevUpd);console.error(e);const txt="Erro ao publicar: "+(e.message||e);if(fromDlg)document.getElementById("pubDlgE").textContent=txt;msg("❌ "+txt,false)}
   finally{if(bp){bp.disabled=false;bp.textContent="☁ Publicar nuvem"}if(okB)okB.disabled=false}
  };
  document.getElementById("pubDlgF").addEventListener("submit",e=>{e.preventDefault();const tok=document.getElementById("pubTokIn").value;if(!tok){document.getElementById("pubDlgE").textContent="Informe a senha de publicação.";return}doPublish(tok,document.getElementById("pubTokRem").checked,true)});
