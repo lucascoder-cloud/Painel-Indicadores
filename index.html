@@ -14,6 +14,22 @@ header{background:#000;color:#fff;display:flex;align-items:center;gap:16px;paddi
 .cUpd .src{font-size:9px;color:#64748B;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hb{display:flex;flex-direction:column;gap:4px}.hb button{border:1px solid #E30613;background:transparent;color:#fff;font-weight:700;font-size:11px;padding:4px 10px;border-radius:6px;cursor:pointer;white-space:nowrap;text-align:left}
 .hb #bSave{background:#E30613}.hb button:hover{filter:brightness(1.15)}
+.hbAct .hbRow{display:flex;gap:4px}.hbAct #bImp{text-align:center}
+.hb #bPub{border-color:#16A34A;background:#15803D;color:#fff}.hb #bPub:disabled{opacity:.65;cursor:wait}
+.hb #bPub.pulse{animation:plG 1.2s infinite}@keyframes plG{50%{box-shadow:0 0 0 4px rgba(22,163,74,.5)}}
+#lgSync{margin-top:8px;min-height:16px;font-size:11.5px;color:#64748B;text-align:center}#lgSync.ok{color:#15803D;font-weight:600}#lgSync.err{color:#B91C1C}
+#pubDlg{position:fixed;inset:0;z-index:10050;background:rgba(15,23,42,.58);display:none;align-items:center;justify-content:center;padding:16px}
+#pubDlg form{background:#fff;color:#101828;width:100%;max-width:440px;border-radius:14px;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.32);display:flex;flex-direction:column;gap:12px}
+#pubDlg h4{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}
+#pubDlg p{margin:0;font-size:12px;color:#475569;line-height:1.45}
+#pubDlg label{display:flex;flex-direction:column;gap:4px;font-size:10.5px;font-weight:800;color:#475569;letter-spacing:.3px}
+#pubDlg input[type=password],#pubDlg input[type=text]{padding:9px 10px;border:1px solid #CBD5E1;border-radius:8px;font-size:13px}
+#pubDlg label.pubChk{flex-direction:row;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#334155;letter-spacing:0;cursor:pointer}
+#pubDlg #pubDlgE{font-size:12px;color:#B91C1C;font-weight:600;min-height:16px}
+#pubDlg .pubBt{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}
+#pubDlg .pubBt button{border:1px solid #CBD5E1;background:#fff;color:#334155;font-weight:700;font-size:12px;padding:8px 14px;border-radius:8px;cursor:pointer}
+#pubDlg .pubBt button[type=submit]{border-color:#15803D;background:#15803D;color:#fff}
+#pubDlg .pubBt button:disabled{opacity:.65;cursor:wait}
 .bar1{display:flex;align-items:flex-start;gap:12px;padding:8px 20px;background:#fff;border-bottom:1px solid #E5E7EB;flex-wrap:wrap;position:relative;z-index:15}
 .seg{margin-top:16px;display:flex;background:#F1F5F9;border-radius:8px;padding:3px;gap:2px}
 .tab{border:0;background:none;padding:6px 12px;font-weight:800;font-size:12px;cursor:pointer;color:#64748B;border-radius:6px;white-space:nowrap}
@@ -186,7 +202,7 @@ tr.city td{border-top:2px solid #E5E7EB}tbody tr:hover td.s1,tbody tr:hover td.s
  <div class="hR">
   <div class="chip cRef" title="Último mês com dados na base"><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></div><div><small>MÊS DE REFERÊNCIA</small><b id="refMes">–</b></div></div>
   <div class="chip cUpd"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7F1D1D" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div><div><small>DADOS ATUALIZADOS EM</small><b id="updDt">–</b><div class="src" id="updSrc"></div></div></div>
-  <div class="hb"><button type="button" id="bImp">📥 Importar Excel</button><button type="button" id="bSave">💾 Salvar painel</button><input type="file" id="fileIn" accept=".xlsx" hidden=""></div>
+  <div class="hb hbAct"><button type="button" id="bImp">📥 Importar Excel</button><div class="hbRow"><button type="button" id="bPub" title="Publicar base criptografada na nuvem (Supabase) para todos os usuários do site">☁ Publicar nuvem</button><button type="button" id="bSave" title="Salvar ou baixar o arquivo index.html completo (backup local)">💾 Salvar painel</button></div><input type="file" id="fileIn" accept=".xlsx" hidden=""></div>
  </div>
 </header>
 <div class="bar1">
@@ -449,8 +465,8 @@ async function importar(file){msg("⏳ Lendo "+file.name+"...");try{const sh=awa
   Object.keys(sh).forEach(nm=>{if(!sheetInfo(nm).tipo)skip.push(nm)});
   if(!log.length)throw new Error("Nenhuma guia reconhecida. Nomeie as guias como EMPRESAS INSTALACAO, LOGINS INSTALACAO, EMPRESAS PROPRIOS MANUTENCAO etc.");
   if(temArea)["EMPRESAS","LOGINS"].forEach(t=>{RAW[t].e=RAW[t].e.filter(d=>d[4]!=="GERAL")});
-  META={atualizado:agora(),fonte:file.name};sel=null;showUpd();setupTab();render();DIRTY=true;$("bSave").classList.add("pulse");
-  msg("✅ Importado · "+log.join(" · ")+(skip.length?" · ignoradas: "+skip.join(", "):"")+" · clique em 💾 Salvar painel",true);await autoSave()}
+  META={atualizado:agora(),fonte:file.name};sel=null;showUpd();setupTab();render();DIRTY=true;$("bSave").classList.add("pulse");if(typeof window.__onPainelDirty==="function")window.__onPainelDirty();
+  msg("✅ Importado · "+log.join(" · ")+(skip.length?" · ignoradas: "+skip.join(", "):"")+" · clique em ☁ Publicar nuvem (todos veem) ou 💾 Salvar painel (backup local)",true);await autoSave()}
  catch(err){console.error(err);msg("❌ "+err.message,false)}}
 const idb=(mode,fn)=>new Promise((ok,ko)=>{const r=indexedDB.open("painel_indicadores_fs",1);r.onupgradeneeded=()=>r.result.createObjectStore("h");r.onerror=()=>ko(r.error);
  r.onsuccess=()=>{const tx=r.result.transaction("h",mode),q=fn(tx.objectStore("h"));tx.oncomplete=()=>ok(q&&q.result);tx.onerror=()=>ko(tx.error)}});
@@ -473,7 +489,7 @@ async function salvar(){try{let h=await getH();
 $("bImp").addEventListener("click",()=>$("fileIn").click());
 $("fileIn").addEventListener("change",ev=>{const f=ev.target.files[0];ev.target.value="";if(f)importar(f)});
 $("bSave").addEventListener("click",salvar);
-window.addEventListener("beforeunload",ev=>{if(DIRTY){ev.preventDefault();ev.returnValue=""}});
+window.addEventListener("beforeunload",ev=>{if(DIRTY&&!window.__cloudSaved){ev.preventDefault();ev.returnValue=""}});
 MS.fG.set([...new Set(IND.map(i=>i[5]))]);showUpd();setupTab();render();
 if(!RAW.EMPRESAS.e.length&&!RAW.LOGINS.e.length)msg("📥 Painel sem dados: clique em Importar Excel e selecione o INDICADORES.xlsx (guias EMPRESAS/LOGINS × INSTALACAO, PROPRIOS MANUTENCAO, TERCEIROS MANUTENCAO).");
 
@@ -500,7 +516,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const now=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 const logLocal=(login,ev)=>{const l=LS.get("painel_log",[]);l.unshift({quando:now(),login,evento:ev});LS.set("painel_log",l.slice(0,1000))};
-const PRESKEY="painel_presenca_v1",SBKEY="painel_sb_v1",SESSKEY="painel_sess_v1",PRES_TTL=45e3,PRES_BEAT=15e3;
+const PRESKEY="painel_presenca_v1",SBKEY="painel_sb_v1",SESSKEY="painel_sess_v1",METAKEY="painel_meta_v1",PUBKEY="painel_pub_token_v1",PRES_TTL=45e3,PRES_BEAT=15e3;
 const ssSave=(h,g)=>{try{sessionStorage.setItem(SESSKEY,JSON.stringify({h,g,ts:Date.now()}))}catch(e){}};
 const ssLoad=()=>{try{const s=JSON.parse(sessionStorage.getItem(SESSKEY)||"null");if(!s||!s.h||!s.g||!s.ts)return null;if(Date.now()-s.ts>IDLE){sessionStorage.removeItem(SESSKEY);return null}return s}catch(e){return null}};
 const ssClear=()=>{try{sessionStorage.removeItem(SESSKEY)}catch(e){}};
@@ -511,10 +527,10 @@ const sbNormUrl=u=>String(u||"").trim().replace(/\/rest\/v1\/?$/i,"").replace(/\
 try{const f=JSON.parse(document.getElementById("sbJSON")?.textContent||"{}");if(f&&f.url&&f.key)SB={url:sbNormUrl(f.url),key:String(f.key).trim(),stamp:+f.stamp||0}}catch(e){}
 {const ls=LS.get(SBKEY,null);if(ls&&(+ls.stamp||0)>(SB.stamp||0))SB={url:sbNormUrl(ls.url),key:String(ls.key||"").trim(),stamp:+ls.stamp||0}}
 const sbCfg=()=>SB&&SB.url&&SB.key?SB:null;
-async function sbRpc(fn,body,keepalive,cfgOverride){
+async function sbRpc(fn,body,keepalive,cfgOverride,timeoutMs){
  const c=cfgOverride||sbCfg();if(!c||!c.url||!c.key)return{ok:false,skip:true};
  const ctl=(!keepalive&&typeof AbortController!=="undefined")?new AbortController():null;
- const tm=ctl?setTimeout(()=>ctl.abort(),8000):null;
+ const tm=ctl?setTimeout(()=>ctl.abort(),timeoutMs||8000):null;
  try{const res=await fetch(c.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"Content-Type":"application/json",apikey:c.key,Authorization:"Bearer "+c.key},body:JSON.stringify(body||{}),keepalive:!!keepalive,signal:ctl?ctl.signal:undefined});
   if(!res.ok){const txt=await res.text().catch(()=>"");throw new Error(`HTTP ${res.status}${txt?": "+txt.slice(0,140):""}`)}
   const txt=await res.text();const data=txt?JSON.parse(txt):null;
@@ -576,11 +592,40 @@ function genPw(base){if(base){const b=String(base).split(/[^A-Za-z0-9]+/).filter
  let p;do{p=T[ri(T.length)]()}while(p.length<8||p.length>16||!/\d/.test(p));return p}
 const MAXF=5,LOCKMS=15*60e3,IDLE=30*60e3;
 const PERFIL={SUPER:"SUPER ADMINISTRADOR",CLARO:"ADMINISTRADOR CLARO",PARCEIRA:"EMPRESA PARCEIRA"};
-let ST=FILEST,G=null,A=null,MK=null,SEALED=null,ME=null;
+let ST=FILEST,G=null,A=null,MK=null,SEALED=null,ME=null,CLOUD_STAMP=0,CLOUD_DIRTY=false;window.__cloudSaved=false;
 {const l=LS.get(LSKEY,null);if(l&&l.stamp>(FILEST.stamp||0)){ST=l;if(!ST.data)ST.data=FILEST.data}}
+{const lm=LS.get(METAKEY,null);if(lm&&lm.meta&&(+lm.stamp||0)===(+(ST.stamp||0))){const el=document.getElementById("metaJSON");if(el)el.textContent=JSON.stringify(lm.meta).replace(/</g,"\\u003c")}}
+const setLgSync=(txt,cls)=>{const el=document.getElementById("lgSync");if(!el)return;el.textContent=txt||"";el.className=cls||""};
+async function cloudPull(){
+ if(!sbCfg())return{ok:false,skip:true};
+ setLgSync("☁ Verificando atualizações na nuvem...","");
+ const rs=await sbRpc("painel_get_stamp",{},false,null,5000);
+ if(!rs.ok){setLgSync("","");return{ok:false,err:rs.err}}
+ const cStamp=Number(rs.data)||0;
+ if(cStamp<=0){setLgSync("","");return{ok:true,updated:false}}
+ CLOUD_STAMP=cStamp;
+ if(cStamp<=+(ST.stamp||0)){setLgSync("✓ Base sincronizada com a nuvem","ok");return{ok:true,updated:false}}
+ setLgSync("☁ Baixando base mais recente da nuvem...","");
+ const rg=await sbRpc("painel_get",{},false,null,30000);
+ const d=rg&&rg.data,sec=d&&d.sec;
+ if(!rg.ok||!sec||!sec.v||!Array.isArray(sec.users)||!sec.grants||!sec.data||!sec.adm){
+  setLgSync("⚠ Não foi possível baixar da nuvem · usando base local","err");
+  return{ok:false,err:rg.err||"payload inválido"}
+ }
+ ST=sec;CLOUD_STAMP=Number(d.stamp)||+(sec.stamp||0);
+ if(!LS.set(LSKEY,ST)){const{data:_,...sem}=ST;LS.set(LSKEY,sem)}
+ if(d.meta&&typeof d.meta==="object"){
+  const el=document.getElementById("metaJSON");
+  if(el)el.textContent=JSON.stringify(d.meta).replace(/</g,"\\u003c");
+  LS.set(METAKEY,{stamp:ST.stamp,meta:d.meta});
+ }
+ setLgSync("✓ Base atualizada pela nuvem"+(d.meta&&d.meta.atualizado?" ("+d.meta.atualizado+")":""),"ok");
+ return{ok:true,updated:true}
+}
+const cloudPullPromise=cloudPull();
 const lg=document.createElement("div");lg.id="lgx";
 lg.innerHTML=`<div class="lgb"><div class="lgt"><div class="lgbrand"><svg viewBox="0 0 118 40" height="34" role="img" aria-label="Claro"><text x="0" y="33" fill="#E30613" font-family="Segoe UI,Arial,sans-serif" font-size="31" font-weight="700" letter-spacing="-0.5">Claro</text><g stroke="#E30613" stroke-width="3.2" stroke-linecap="round"><line x1="88" y1="12" x2="94" y2="5"/><line x1="92" y1="17" x2="101" y2="13"/><line x1="93" y1="23" x2="103" y2="22"/></g></svg><span class="lgpill">OPERAÇÕES TÉCNICAS</span></div><div class="lghero"><h1>Painel de Indicadores Técnicos</h1><p>Acompanhamento executivo de aderência, metas operacionais e evolução mensal.</p><ul class="lgfeats"><li><span class="lgfi"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><span>Instalação, Próprios e Terceiros</span></li><li><span class="lgfi"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Acesso segmentado Claro e parceiras</span></li></ul></div><div class="lgsec"><span class="lgdot"></span><span>Ambiente seguro · Acesso restrito</span></div></div>
-<div class="lgp"><div class="lgh"><span class="lgey">AUTENTICAÇÃO</span><h2>Acesse o painel</h2><p>Informe suas credenciais Claro ou de empresa parceira.</p></div><form id="lgf" autocomplete="off"><div id="lge" role="alert"></div><label for="lgu">USUÁRIO<div class="lgfld"><span class="lgic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><input id="lgu" required maxlength="60" autocomplete="username" placeholder="Digite seu login"></div></label><label for="lgp">SENHA<div class="lgfld"><span class="lgic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><input id="lgp" type="password" required maxlength="128" autocomplete="current-password" placeholder="Digite sua senha"><button type="button" id="lgEye" class="lgeye" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar ou ocultar senha"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><span id="lgCaps" class="lgcaps">Caps Lock ativado</span></label><button type="submit" id="lgs">ENTRAR</button></form><div class="lgft"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Acesso monitorado · uso exclusivo de pessoas autorizadas</span></div></div></div>`;
+<div class="lgp"><div class="lgh"><span class="lgey">AUTENTICAÇÃO</span><h2>Acesse o painel</h2><p>Informe suas credenciais Claro ou de empresa parceira.</p></div><form id="lgf" autocomplete="off"><div id="lge" role="alert"></div><label for="lgu">USUÁRIO<div class="lgfld"><span class="lgic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><input id="lgu" required maxlength="60" autocomplete="username" placeholder="Digite seu login"></div></label><label for="lgp">SENHA<div class="lgfld"><span class="lgic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><input id="lgp" type="password" required maxlength="128" autocomplete="current-password" placeholder="Digite sua senha"><button type="button" id="lgEye" class="lgeye" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar ou ocultar senha"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><span id="lgCaps" class="lgcaps">Caps Lock ativado</span></label><button type="submit" id="lgs">ENTRAR</button><div id="lgSync" role="status" aria-live="polite"></div></form><div class="lgft"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Acesso monitorado · uso exclusivo de pessoas autorizadas</span></div></div></div>`;
 document.body.appendChild(lg);setTimeout(()=>document.getElementById("lgu").focus(),50);
 {const pe=document.getElementById("lgp"),eb=document.getElementById("lgEye"),cp=document.getElementById("lgCaps");
  const eyeOn='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -598,7 +643,8 @@ async function openGrant(h,g){
 const lge=document.getElementById("lge");
 document.getElementById("lgf").addEventListener("submit",async ev=>{ev.preventDefault();const login=document.getElementById("lgu").value.trim(),pw=document.getElementById("lgp").value,bt=document.getElementById("lgs");
  lge.textContent="";lge.className="";bt.disabled=true;bt.textContent="VALIDANDO...";
- try{const h=await sha(login),lk=LS.get("painel_lock_"+h,{f:0,t:0});
+ try{await cloudPullPromise;
+  const h=await sha(login),lk=LS.get("painel_lock_"+h,{f:0,t:0});
   if(lk.t>Date.now()){lge.className="er";lge.textContent=`Usuário bloqueado por tentativas excessivas. Tente novamente em ${Math.ceil((lk.t-Date.now())/60000)} min.`;logLocal(login,"LOGIN BLOQUEADO");return}
   const u=ST.users.find(x=>x.h===h);let UK=null;
   try{const k=await kek(pw,u?b2u(u.s):rnd(16),ST.it);if(u)UK=await dec(k,u.w)}catch(e){UK=null}
@@ -613,15 +659,16 @@ document.getElementById("lgf").addEventListener("submit",async ev=>{ev.preventDe
  finally{bt.disabled=false;bt.textContent="ENTRAR";const p=document.getElementById("lgp");if(p)p.value=""}});
 
 (async()=>{const s=ssLoad();if(!s)return;
- if(!ST.users.some(x=>x.h===s.h)){ssClear();return}
  lg.style.visibility="hidden";
+ await cloudPullPromise;
+ if(!ST.users.some(x=>x.h===s.h)){ssClear();lg.style.visibility="";setTimeout(()=>document.getElementById("lgu")?.focus(),50);return}
  try{const raw=await openGrant(s.h,s.g);ssTouch();start(raw,false)}
  catch(e){console.warn("Sessão não restaurada:",e);ssClear();G=A=MK=ME=null;lg.style.visibility="";setTimeout(()=>document.getElementById("lgu")?.focus(),50)}})();
 
 function start(raw,isLogin){
  document.getElementById("dataJSON").textContent=JSON.stringify(raw);
  const sup=G.perfil==="SUPER";
- const css=document.createElement("style");css.textContent=(sup?"":"#bImp,#bSave{display:none!important}")+(G.exporta?"":".xb,#dlBar{display:none!important}");document.head.appendChild(css);
+ const css=document.createElement("style");css.textContent=(sup?"":"#bImp,#bSave,#bPub{display:none!important}")+(G.exporta?"":".xb,#dlBar{display:none!important}");document.head.appendChild(css);
  const hb=document.querySelector(".hR .hb"),ch=document.createElement("div");ch.style.display="contents";
  ch.innerHTML=`<div class="chip cRef" title="Usuário autenticado"><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg></div><div><small>${esc(PERFIL[G.perfil])} · ${esc(G.empresa)}</small><b>${esc(G.nome||G.login)}</b></div></div><div class="hb">${sup?'<button type="button" id="bAdm">⚙ ADMINISTRAÇÃO GERAL</button>':""}<button type="button" id="bOut">⎋ SAIR</button></div>`;
  hb.parentNode.insertBefore(ch,hb);
@@ -633,7 +680,7 @@ function start(raw,isLogin){
  setInterval(()=>{if(Date.now()-last>IDLE)sair(true);else ssTouch(last)},30000);
  if(sup)setupAdm();
 }
-async function sair(exp){if(!exp&&typeof DIRTY!=="undefined"&&DIRTY&&!confirm("Há alterações não salvas no arquivo. Sair mesmo assim?"))return;
+async function sair(exp){if(!exp&&typeof DIRTY!=="undefined"&&DIRTY&&!window.__cloudSaved&&!confirm("Há alterações não salvas (nem na nuvem nem no arquivo local). Sair mesmo assim?"))return;
  ssClear();
  if(presTimer){clearInterval(presTimer);presTimer=null}presLeave(ME);
  if(sbCfg()&&ME)await Promise.race([sbLeave(ME,true),new Promise(r=>setTimeout(r,450))]);
@@ -651,12 +698,17 @@ async function reseal(){
   users.push({h:u.h,s:u.s,w:u.w});grants[u.h]=await enc(await aes(b2u(u.uk)),te.encode(JSON.stringify(g)))}
  const NS={v:3,stamp:Date.now(),it:ST.it,meses:{EMPRESAS:RAW.EMPRESAS.meses,LOGINS:RAW.LOGINS.meses},users,grants,data,adm:await enc(MK,await gz(JSON.stringify(A)))};
  ST=NS;
- SEALED=rep(rep(rep(PRIS,"secJSON",JSON.stringify(NS)),"metaJSON",JSON.stringify(META).replace(/</g,"\\u003c")),"sbJSON",JSON.stringify(SB).replace(/</g,"\\u003c"));
+ const metaEl=document.getElementById("metaJSON"),metaStr=JSON.stringify(META).replace(/</g,"\\u003c");
+ if(metaEl)metaEl.textContent=metaStr;
+ SEALED=rep(rep(rep(PRIS,"secJSON",JSON.stringify(NS)),"metaJSON",metaStr),"sbJSON",JSON.stringify(SB).replace(/</g,"\\u003c"));
  if(!LS.set(LSKEY,NS)){const{data:_,...sem}=NS;LS.set(LSKEY,sem)}
+ LS.set(METAKEY,{stamp:NS.stamp,meta:META});
 }
+function markDirty(){DIRTY=true;CLOUD_DIRTY=true;window.__cloudSaved=false;const bs=document.getElementById("bSave"),bp=document.getElementById("bPub");if(bs)bs.classList.add("pulse");if(bp&&sbCfg())bp.classList.add("pulse")}
+window.__onPainelDirty=markDirty;
 function audit(ev,det){A.audit.unshift({quando:now(),login:G.login,evento:ev,detalhe:det||""});A.audit=A.audit.slice(0,2000)}
-async function commit(ev,det,okMsg){audit(ev,det);await reseal();DIRTY=true;const b=document.getElementById("bSave");if(b)b.classList.add("pulse");drawAdm();
- toast("✅ "+(okMsg||ev)+" · gravado neste navegador. Para levar a outros computadores: 💾 Salvar painel.")}
+async function commit(ev,det,okMsg){audit(ev,det);await reseal();markDirty();drawAdm();
+ toast("✅ "+(okMsg||ev)+" · gravado neste navegador. Use ☁ Publicar nuvem (todos veem) ou 💾 Salvar painel (backup local).")}
 function toast(t,err){const e=document.getElementById("axMsg");e.textContent=t;e.className=err?"axer":"axok"}
 async function setPw(u,pw){const s=rnd(16);u.s=u2b(s);u.w=await enc(await kek(pw,s,ST.it),b2u(u.uk));u.alterado=now()}
 const supers=()=>A.users.filter(u=>u.ativo&&u.perfil==="SUPER").length;
@@ -672,6 +724,56 @@ function setupAdm(){
  window.autoSave=async()=>{try{await reseal();await oAuto()}catch(e){console.error(e)}};
  const b=document.getElementById("bSave"),nb=b.cloneNode(true);b.replaceWith(nb);nb.addEventListener("click",save);
  window.__painelSave=save;
+ const getPubTok=()=>{try{return sessionStorage.getItem(PUBKEY)||localStorage.getItem(PUBKEY)||""}catch(e){return""}};
+ const savePubTok=(tok,rem)=>{try{sessionStorage.setItem(PUBKEY,tok);if(rem)localStorage.setItem(PUBKEY,tok);else localStorage.removeItem(PUBKEY)}catch(e){}};
+ const clearPubTok=()=>{try{sessionStorage.removeItem(PUBKEY);localStorage.removeItem(PUBKEY)}catch(e){}};
+ window.__clearPubTok=clearPubTok;
+ const pd=document.createElement("div");pd.id="pubDlg";pd.setAttribute("role","dialog");pd.setAttribute("aria-modal","true");
+ pd.innerHTML=`<form id="pubDlgF" autocomplete="off"><h4>☁ Publicar base na nuvem (Supabase)</h4><p>Envia os dados <b>já criptografados</b> para o Supabase. Qualquer pessoa que abrir o site (ou der F5) verá a atualização na hora, sem precisar subir arquivo no GitHub.</p><label>SENHA DE PUBLICAÇÃO<input id="pubTokIn" type="password" maxlength="200" placeholder="Digite a senha configurada no Supabase" required></label><label class="pubChk"><input id="pubTokRem" type="checkbox"><span>Lembrar neste navegador (nunca é gravada no HTML)</span></label><div id="pubDlgE" role="alert"></div><div class="pubBt"><button type="button" id="pubDlgX">Cancelar</button><button type="submit" id="pubDlgOk">☁ Publicar agora</button></div></form>`;
+ document.body.appendChild(pd);
+ const openPubDlg=(errMsg)=>{document.getElementById("pubDlgE").textContent=errMsg||"";document.getElementById("pubTokIn").value="";pd.style.display="flex";setTimeout(()=>document.getElementById("pubTokIn").focus(),30)};
+ const closePubDlg=()=>{pd.style.display="none";document.getElementById("pubDlgE").textContent=""};
+ document.getElementById("pubDlgX").addEventListener("click",closePubDlg);
+ const doPublish=async(tok,rem,fromDlg)=>{
+  const bp=document.getElementById("bPub"),okB=document.getElementById("pubDlgOk");
+  if(bp){bp.disabled=true;bp.textContent="⏳ Publicando..."}
+  if(okB)okB.disabled=true;
+  try{
+   msg("⏳ Criptografando e publicando na nuvem...");
+   await reseal();
+   const r=await sbRpc("painel_save",{p_token:tok,p_stamp:ST.stamp,p_meta:META,p_sec:ST},false,null,30000);
+   if(!r.ok){
+    const er=String(r.err||"erro desconhecido");
+    if(/42501|inv[aá]lida|HTTP 403/i.test(er)){
+     clearPubTok();openPubDlg("Senha de publicação inválida. Tente novamente.");
+     msg("❌ Senha de publicação inválida.",false);return
+    }
+    if(/PGRST202|Could not find|HTTP 404/i.test(er)){
+     const txt="Função painel_save não encontrada no Supabase. Execute supabase_painel_estado.sql no SQL Editor.";
+     if(fromDlg)document.getElementById("pubDlgE").textContent=txt;
+     msg("❌ "+txt,false);if(document.getElementById("admx")?.style.display==="block")toast("❌ "+txt,true);return
+    }
+    const txt="Falha ao publicar na nuvem: "+er;
+    if(fromDlg)document.getElementById("pubDlgE").textContent=txt;
+    msg("❌ "+txt,false);if(document.getElementById("admx")?.style.display==="block")toast("❌ "+txt,true);return
+   }
+   savePubTok(tok,rem);closePubDlg();
+   CLOUD_STAMP=ST.stamp;CLOUD_DIRTY=false;window.__cloudSaved=true;
+   if(bp)bp.classList.remove("pulse");
+   const info=`☁ Publicado na nuvem às ${agora().slice(11)} · todos os usuários já veem esta versão (use 💾 Salvar painel para backup local)`;
+   msg(info,true);if(document.getElementById("admx")?.style.display==="block")toast("✅ "+info)
+  }catch(e){console.error(e);const txt="Erro ao publicar: "+(e.message||e);if(fromDlg)document.getElementById("pubDlgE").textContent=txt;msg("❌ "+txt,false)}
+  finally{if(bp){bp.disabled=false;bp.textContent="☁ Publicar nuvem"}if(okB)okB.disabled=false}
+ };
+ document.getElementById("pubDlgF").addEventListener("submit",e=>{e.preventDefault();const tok=document.getElementById("pubTokIn").value;if(!tok){document.getElementById("pubDlgE").textContent="Informe a senha de publicação.";return}doPublish(tok,document.getElementById("pubTokRem").checked,true)});
+ const publishCloud=async()=>{
+  if(!sbCfg()){const txt="Configure o Supabase em ⚙ Administração Geral antes de publicar na nuvem.";msg("⚠ "+txt,false);if(document.getElementById("admx")?.style.display==="block")toast("⚠ "+txt,true);return}
+  const saved=getPubTok();
+  if(saved){await doPublish(saved,!!localStorage.getItem(PUBKEY),false);return}
+  openPubDlg("")
+ };
+ window.__painelPublish=publishCloud;
+ const bp=document.getElementById("bPub");if(bp){bp.addEventListener("click",publishCloud);if(CLOUD_DIRTY)bp.classList.add("pulse")}
  const m=document.createElement("div");m.id="admx";m.innerHTML=ADMHTML;document.body.appendChild(m);
  document.getElementById("bAdm").addEventListener("click",()=>{m.style.display="block";tab("usu");if(sbCfg())sbFetch().then(drawAdm)});
  m.addEventListener("click",admClick);m.addEventListener("change",admChange);
@@ -680,7 +782,7 @@ function setupAdm(){
  window.__presDraw=()=>{if(m.style.display==="block"&&TAB==="usu")drawAdm()};
  setInterval(()=>{if(m.style.display==="block"&&TAB==="usu"){if(sbCfg())sbFetch().then(drawAdm);else drawAdm()}},10000);
 }
-const ADMHTML=`<div class="axh"><b>⚙ ADMINISTRAÇÃO GERAL DE ACESSOS</b><div class="axr"><button type="button" class="axb" data-a="save">💾 Salvar painel</button><button type="button" class="axb ol" data-a="close">✕ Voltar ao painel</button></div></div>
+const ADMHTML=`<div class="axh"><b>⚙ ADMINISTRAÇÃO GERAL DE ACESSOS</b><div class="axr"><button type="button" class="axb" style="background:#15803D;border-color:#16A34A" data-a="pubCloud">☁ Publicar nuvem</button><button type="button" class="axb" data-a="save">💾 Salvar painel</button><button type="button" class="axb ol" data-a="close">✕ Voltar ao painel</button></div></div>
 <div class="axbar"><button type="button" class="axb" data-a="novoUsu">➕ NOVO USUÁRIO</button><button type="button" class="axb" data-a="novaPar">🏢 NOVA PARCEIRA</button><button type="button" class="axb ol2" data-a="minhaSenha">🔑 ALTERAR MINHA SENHA</button><button type="button" class="axb ol2" data-a="tab" data-t="emp">GERENCIAR EMPRESAS</button><button type="button" class="axb ol2" data-a="tab" data-t="per">GERENCIAR PERMISSÕES</button><span id="axMsg" role="status" aria-live="polite"></span></div>
 <div class="axtabs"><button type="button" data-a="tab" data-t="usu">USUÁRIOS</button><button type="button" data-a="tab" data-t="emp">EMPRESAS E CÓDIGOS</button><button type="button" data-a="tab" data-t="per">PERMISSÕES</button><button type="button" data-a="tab" data-t="log">HISTÓRICO</button></div>
 <div class="axw">
@@ -753,6 +855,7 @@ async function admClick(ev){const b=ev.target.closest("[data-a]");if(!b||b.tagNa
  try{switch(a){
  case"close":document.getElementById("admx").style.display="none";return;
  case"save":await window.__painelSave();return;
+ case"pubCloud":await window.__painelPublish();return;
  case"tab":tab(b.dataset.t);return;
  case"pfilt":PRES_FILT=b.dataset.f||"all";drawAdm();return;
  case"sbRef":if(sbCfg()){b.disabled=true;await sbFetch();drawAdm();b.disabled=false}return;
@@ -760,6 +863,7 @@ async function admClick(ev){const b=ev.target.closest("[data-a]");if(!b||b.tagNa
    <label>PROJECT URL<input name="url" value="${esc(SB.url||"")}" placeholder="https://xxxxxxxxxxxx.supabase.co"></label>
    <label>ANON / PUBLISHABLE KEY<input name="key" value="${esc(SB.key||"")}" placeholder="eyJhbGciOi... ou sb_publishable_..."></label>
    ${SB_STATE==="err"&&SB_ERR?`<p class="axw1" style="color:#B91C1C"><b>Último erro:</b> ${esc(SB_ERR)}</p>`:""}
+   ${localStorage.getItem(PUBKEY)?`<p class="axw1">Senha de publicação salva neste navegador. <button type="button" class="axs" data-a="forgetPub">Esquecer senha salva</button></p>`:""}
    <p class="axw1">Deixe ambos os campos em branco para voltar ao modo local (apenas este navegador).</p>`,"Testar e salvar",async r=>{
    const url=sbNormUrl(V(r,"url")),key=V(r,"key");
    if(!url&&!key){SB={url:"",key:"",stamp:Date.now()};LS.set(SBKEY,SB);SB_STATE="local";SB_ERR="";SB_CACHE.clear();await reseal();DIRTY=true;document.getElementById("bSave")?.classList.add("pulse");drawAdm();toast("☁ Supabase desconectado · modo local ativo. Clique em 💾 Salvar painel para gravar no HTML.");return}
@@ -771,6 +875,7 @@ async function admClick(ev){const b=ev.target.closest("[data-a]");if(!b||b.tagNa
    await reseal();DIRTY=true;document.getElementById("bSave")?.classList.add("pulse");
    await sbPing(ME,true);await sbFetch();drawAdm();
    toast("✅ Supabase conectado! Clique em 💾 Salvar painel e publique o index.html no GitHub.");return});return;
+ case"forgetPub":if(window.__clearPubTok)window.__clearPubTok();toast("🔑 Senha de publicação removida deste navegador.");dlgClose();return;
  case"dlgX":dlgClose();return;
  case"gerar":{const r0=b.closest("form"),bn=r0.querySelector('[name="nome"]')?.value||r0.querySelector('[name="login"]')?.value||"";const p=genPw(bn||undefined);const r=b.closest("form");r.querySelector('[name="p1"]').value=p;r.querySelector('[name="p2"]').value=p;return}
  case"copiar":{const i=document.getElementById("axPwShow");i.select();try{await navigator.clipboard.writeText(i.value)}catch(e){document.execCommand("copy")}b.textContent="Copiado ✓";return}
